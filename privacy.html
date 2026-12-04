@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雲夾隱私權說明</title>
+  <meta name="description" content="雲夾如何使用你的 Google 帳號與雲端硬碟。檔案留在你的手機和你自己的雲端硬碟。">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background: #f4f1ea;
+      color: #1c1915;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.7;
+    }
+    main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { border-bottom: 3px solid #8a6a2f; padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
+    h1 { font-size: 1.7rem; font-weight: 650; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    p, li { font-size: 1.02rem; }
+    .meta { color: #5c564c; font-size: 0.92rem; }
+    a { color: #6d4e16; }
+    ul { padding-left: 1.2rem; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>雲夾隱私權說明</h1>
+      <p class="meta">生效日期：2026 年 12 月 4 日</p>
+      <p class="meta">適用程式：Android 應用程式「雲夾」，套件名稱 <code>com.sloane.jiansync</code></p>
+    </header>
+
+    <h2>誰提供這支程式</h2>
+    <p>雲夾由個人開發，供自己使用。開發者沒有接收檔案的伺服器。你的檔案留在你的手機，以及你自己的 Google 雲端硬碟。</p>
+    <p>聯絡方式：<a href="mailto:Byteforge87@proton.me">Byteforge87@proton.me</a></p>
+
+    <h2>程式如何使用 Google 資料</h2>
+    <p>你在手機上綁定一個 Google 帳號之後，雲夾只用這些資料做上傳和紀錄：</p>
+    <ul>
+      <li>把你指定的手機資料夾裡的檔案，上傳到你指定的雲端硬碟資料夾。</li>
+      <li>讀取這支程式自己上傳過的檔，確認大小與內容是否傳完，並決定下次要跳過、更新，還是重新上傳。</li>
+      <li>在你的雲端硬碟寫每天一份的上傳紀錄。</li>
+      <li>顯示目前綁定的是哪一個 Google 帳號。</li>
+    </ul>
+    <p>這些資料不用來廣告，不出售，也不轉給其他人。這個網站沒有分析或追蹤程式。</p>
+
+    <h2>向 Google 要求的權限</h2>
+    <p>雲夾要求的範圍只有：</p>
+    <p><code>https://www.googleapis.com/auth/drive.file</code></p>
+    <p>這個範圍讓程式處理它自己建立的雲端硬碟檔案，以及你用 Google 選擇器明確交出的資料夾。雲夾不要求讀取 Gmail，不要求讀取 Google 相簿，也不瀏覽你的整個雲端硬碟。</p>
+    <p>因此，資料夾裡由其他程式事先放好的檔，雲夾看不到，也不會拿那些舊檔來比對。</p>
+
+    <h2>會讀到的資料</h2>
+    <ul>
+      <li>你綁定的 Google 帳號信箱。</li>
+      <li>你交出的雲端資料夾名稱與識別碼。</li>
+      <li>雲夾自己建立的檔案：名稱、大小、修改時間，以及用來確認上傳是否完整的檢查碼。</li>
+      <li>你允許讀取的手機資料夾，以及裡面要上傳的檔案內容。</li>
+    </ul>
+
+    <h2>會寫進你的雲端硬碟的資料</h2>
+    <p>上傳的檔案放在你選的資料夾。另外，每次同步會把當天的動作補進這個檔：</p>
+    <p><code>我的雲端硬碟 / 雲夾 / 上傳紀錄 / yyyy-mm-dd.csv</code></p>
+    <p>欄位是：時間、帳號、本地資料夾、雲端資料夾、相對路徑、動作、大小位元組、說明。這個檔在你的雲端硬碟裡，用的是你的 Google 帳號。</p>
+
+    <h2>留在手機上的資料</h2>
+    <p>雲夾在手機裡保存：綁定的帳號、資料夾配對、上傳索引，以及最近的上傳歷程。這些存在程式自己的本地資料庫，沒有另外上傳到開發者。</p>
+    <p>設定裡的清除歷程只刪手機畫面上的紀錄，不刪雲端硬碟裡的 CSV，也不刪已上傳的檔案。</p>
+
+    <h2>手機檔案何時會被刪除</h2>
+    <p>只有你在該組配對填了「上傳後刪除本地檔案」的天數，而且該檔已確認完整上傳，雲夾才會刪手機上的那一份。</p>
+    <ul>
+      <li>不填：不刪。</li>
+      <li>填 0：確認上傳完成後刪除手機上的檔。</li>
+      <li>填天數：從確認上傳完成起算，過了那些天才刪。</li>
+    </ul>
+    <p>若手機上的檔在這段時間被改過，或雲端那份不在了，手機上的檔會留下。雲夾不會刪除雲端硬碟上的檔案。</p>
+
+    <h2>如何停止</h2>
+    <p>在雲夾按「解除綁定」。程式會停止之後的上傳，並清掉手機上的帳號與上傳索引。資料夾配對還在。已經在雲端硬碟的檔案不會被刪。</p>
+    <p>你也可以到 <a href="https://myaccount.google.com/permissions">Google 帳戶的第三方應用程式存取權</a>，移除雲夾的存取權。</p>
+
+    <h2>兒童</h2>
+    <p>雲夾不是給兒童使用的程式，也不故意收集兒童資料。</p>
+
+    <h2>這份說明的變更</h2>
+    <p>內容有改時，會更新上面的生效日期，並換上新的這一頁。</p>
+
+    <p><a href="index.html">回到雲夾首頁</a></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雲夾</title>
+  <meta name="description" content="雲夾是一支 Android 程式，把你選的手機資料夾上傳到你自己的 Google 雲端硬碟。">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background: #f4f1ea;
+      color: #1c1915;
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      line-height: 1.7;
+    }
+    main { max-width: 40rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { border-bottom: 3px solid #8a6a2f; padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
+    h1 { font-size: 2rem; font-weight: 650; letter-spacing: 0.08em; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    p, li { font-size: 1.02rem; }
+    .lead { margin: 0; font-size: 1.08rem; }
+    .meta { color: #5c564c; font-size: 0.92rem; }
+    a { color: #6d4e16; }
+    ul { padding-left: 1.2rem; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+    footer { margin-top: 2.5rem; color: #5c564c; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>雲夾</h1>
+      <p class="lead">把手機上你選的資料夾，上傳到你自己的 Google 雲端硬碟。</p>
+      <p class="meta">Android 程式 · 套件名稱 <code>com.sloane.jiansync</code></p>
+    </header>
+
+    <h2>這支程式做什麼</h2>
+    <p>雲夾跑在你的 Android 手機上。你先綁定一個 Google 帳號，再指定要備份的手機資料夾，以及雲端硬碟裡的目的資料夾。到了你設定的小時間隔，或你手動按下上傳，程式就把檔案傳到那個資料夾。</p>
+    <ul>
+      <li>可以配對多組手機資料夾與雲端資料夾。</li>
+      <li>可以為每一組設定單檔大小上限。超過的檔這次不傳。</li>
+      <li>同一個檔沒有改過，就不再傳一次。</li>
+      <li>你可以選擇上傳確認完成後，過幾天刪掉手機上的那一份。不填天數就不會刪。填 0 則是確認上傳完成後立刻刪手機上的檔。</li>
+      <li>當天做過的事會寫進你自己的雲端硬碟：<code>我的雲端硬碟 / 雲夾 / 上傳紀錄 / yyyy-mm-dd.csv</code>。</li>
+    </ul>
+
+    <h2>檔案留在哪裡</h2>
+    <p>檔案進的是你的 Google 帳號裡的「我的雲端硬碟」，不是開發者的硬碟，也不是 Gmail 或 Google 相簿。雲夾沒有自己的伺服器，不會把你的檔案另外收走。</p>
+    <p>雲端上的檔案不會被這支程式刪除。解除綁定之後，已經在雲端的檔還在，只是手機不再繼續上傳。</p>
+
+    <h2>向 Google 要求的權限</h2>
+    <p>雲夾要求的範圍是 <code>https://www.googleapis.com/auth/drive.file</code>。這表示它只能處理自己建立的檔，以及你在 Google 選擇器裡交給它的資料夾。它不讀取整個雲端硬碟，不讀取 Gmail，也不讀取 Google 相簿。</p>
+    <p>你選過的資料夾裡，若有別的程式早就放進去的檔，雲夾看不到那些舊檔。它只認自己之後上傳的檔，以及你重新選過的資料夾。</p>
+    <p>不想再授權時，在雲夾裡按「解除綁定」，或到 Google 帳戶的 <a href="https://myaccount.google.com/permissions">第三方應用程式存取權</a> 移除雲夾。</p>
+
+    <h2>隱私權</h2>
+    <p>資料怎麼留在手機、怎麼寫進你的雲端硬碟，寫在 <a href="privacy.html">隱私權說明</a>。</p>
+
+    <footer>
+      <p>個人使用的程式。這個網站沒有廣告，也沒有追蹤程式。</p>
+      <p>聯絡：<a href="mailto:Byteforge87@proton.me">Byteforge87@proton.me</a></p>
+    </footer>
+  </main>
+</body>
+</html>
