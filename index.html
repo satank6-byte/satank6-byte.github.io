@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>YunJia — a personal Android project</title>
-  <meta name="description" content="YunJia is a personal Android app, written in Kotlin, that uploads selected phone folders to the user's own Google Drive.">
+  <title>satank6-byte — developer portfolio</title>
+  <meta name="description" content="Developer portfolio of satank6-byte. Personal Android apps, including YunJia.">
   <style>
     :root { color-scheme: light; }
     body {
@@ -16,14 +16,16 @@
     }
     main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
     header { border-bottom: 3px solid #8a6a2f; padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
-    h1 { font-size: 2rem; font-weight: 650; letter-spacing: 0.04em; margin: 0 0 0.35rem; }
+    h1 { font-size: 2rem; font-weight: 650; letter-spacing: 0.02em; margin: 0 0 0.35rem; }
     h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    h3 { font-size: 1.05rem; margin: 0 0 0.2rem; }
     p, li { font-size: 1.02rem; }
     .lead { margin: 0; font-size: 1.08rem; }
     .meta { color: #5c564c; font-size: 0.92rem; }
     a { color: #6d4e16; }
     ul { padding-left: 1.2rem; }
     code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+    article { margin: 0 0 1.4rem; }
     footer { margin-top: 2.5rem; color: #5c564c; font-size: 0.92rem; }
     .zh { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #d9d0c3; }
   </style>
@@ -31,49 +33,43 @@
 <body>
   <main>
     <header>
-      <h1>YunJia</h1>
-      <p class="lead">A personal Android project that uploads folders you choose on the phone into folders you choose in your own Google Drive.</p>
-      <p class="meta">Package <code>com.sloane.jiansync</code> · Kotlin · one developer · no ads and no payments</p>
+      <h1>satank6-byte</h1>
+      <p class="lead">Developer portfolio. I write personal Android apps and keep the notes for them here.</p>
+      <p class="meta"><a href="https://github.com/satank6-byte">github.com/satank6-byte</a></p>
     </header>
 
-    <h2>What this project is</h2>
-    <p>YunJia (雲夾) is software I wrote for my own phone. It is not a company and it has no server of its own. The phone talks to the Google Drive REST API, and the files stay in the Google account that was signed in on the device.</p>
-    <p>This page is the project note: the stack, the upload rules, and where the bytes go. The same facts in Traditional Chinese are further down.</p>
+    <h2>About</h2>
+    <p>I am one developer. The apps below are for my own phone. They are written in Kotlin with Jetpack Compose. They talk to Google Drive from the device. There is no company, no ads, and no payments behind this site.</p>
 
-    <h2>Stack</h2>
-    <ul>
-      <li>Kotlin, Jetpack Compose, and Material 3. Minimum Android 8 (API 26).</li>
-      <li>The Storage Access Framework (<code>ACTION_OPEN_DOCUMENT_TREE</code>) reads the local folder. The app does not ask for full-device storage.</li>
-      <li>WorkManager schedules each folder pair. The shortest interval the project allows is one hour. A scheduled run waits for an unmetered network. A manual run does not.</li>
-      <li>Drive is the REST API v3, not Gmail and not Google Photos. The OAuth scope is only <code>https://www.googleapis.com/auth/drive.file</code>.</li>
-      <li>The destination folder is chosen with the Google folder picker. The app can see files it created, and the folder the user hands it. Files already in that folder from another app stay invisible, so they are not used for skip-or-update.</li>
-      <li>A small Room database on the phone keeps the account, the folder pairs, the upload index, and recent history.</li>
-    </ul>
+    <h2>Projects</h2>
 
-    <h2>How one file is uploaded</h2>
-    <ol>
-      <li>Walk the local tree and compare each file with the upload index: relative path, size, and local modified time.</li>
-      <li>Unchanged file: skip. File over that pair's size cap: skip. One megabyte is 1024×1024 bytes.</li>
-      <li>Otherwise upload. Files up to 5 MB use one multipart request. Larger files use the resumable Drive upload; an interrupted upload starts that file over.</li>
-      <li>After the upload, read the Drive file back. Success requires the size and MD5 to match. A mismatch is a failure, the phone file stays, and the next sync tries again.</li>
-      <li>The day's actions are appended to a CSV in the user's Drive at <code>雲夾/上傳紀錄/yyyy-mm-dd.csv</code>. Columns: time, account, local folder, Drive folder, relative path, action, size in bytes, note.</li>
-    </ol>
-    <p>Cloud files are never deleted. A phone file is deleted only when that pair has a retention number, the upload was confirmed, the local size and modified time still match, and the Drive file is still there. Blank retention deletes nothing. Zero deletes the phone copy once the upload is confirmed.</p>
+    <article>
+      <h3>YunJia (雲夾)</h3>
+      <p class="meta">Android · Kotlin · package <code>com.sloane.jiansync</code></p>
+      <p>YunJia uploads folders I choose on the phone into folders I choose in my own Google Drive. WorkManager runs the sync. The shortest interval is one hour, and a scheduled run waits for an unmetered network. The local folder comes from the system folder picker.</p>
+      <p>Drive access uses the REST API v3 and only the scope <code>https://www.googleapis.com/auth/drive.file</code>. The destination folder is handed over with the Google folder picker. The app can see files it created. Files already in that folder from another app stay invisible, so they are not used when deciding to skip or update.</p>
+      <p>An unchanged file is skipped. A file over that pair's size cap is skipped. After an upload, the app reads the Drive file back and treats it as done only when the size and MD5 match. The day's actions are appended to <code>雲夾/上傳紀錄/yyyy-mm-dd.csv</code> in my Drive. Cloud files are never deleted. A phone file is removed only when that pair has a retention number and the upload was confirmed.</p>
+      <p><a href="privacy.html">Privacy note for YunJia</a></p>
+    </article>
 
-    <h2>Privacy note</h2>
-    <p>What the app reads and writes is in the <a href="privacy.html">privacy note</a>. Revoking access is done in the app, or at <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</p>
+    <article>
+      <h3>TongYing (同影)</h3>
+      <p class="meta">Android · Kotlin · package <code>com.sloane.tongying</code></p>
+      <p>TongYing looks through folders I select in my own Google Drive and groups files that have the same MD5 and the same size. I can preview a group, then move the extra copies to the Drive trash. It does not permanently delete files, and it does not trash the last remaining copy.</p>
+    </article>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:Byteforge87@proton.me">Byteforge87@proton.me</a></p>
 
     <section class="zh" lang="zh-Hant">
-      <h2>中文說明</h2>
-      <p>雲夾是我自己寫的 Android 程式，套件名稱 <code>com.sloane.jiansync</code>。它把手機上選定的資料夾上傳到我自己的 Google 雲端硬碟，沒有開發者伺服器，也沒有廣告。</p>
-      <p>程式用 Kotlin 與 Jetpack Compose。手機資料夾走系統的資料夾選擇器。定時上傳用 WorkManager，最短一小時，並只在未計量的網路執行；手動上傳不受這條限制。雲端使用 Drive REST API v3，權限只有 <code>https://www.googleapis.com/auth/drive.file</code>。目的資料夾用 Google 的資料夾選擇器交出。其他程式早就放在那個資料夾裡的檔，雲夾看不到，也不拿來比對。</p>
-      <p>沒改過的檔跳過。超過該組大小上限的檔跳過。上傳後會再讀一次雲端檔，大小與 MD5 相符才算成功。當天的動作寫進 <code>我的雲端硬碟 / 雲夾 / 上傳紀錄 / yyyy-mm-dd.csv</code>。雲端檔不會被刪。手機檔只有在你填了保留天數、而且上傳已確認完成時才會刪。</p>
-      <p>資料怎麼留在手機與雲端，寫在 <a href="privacy.html">隱私權說明</a>。</p>
+      <h2>中文</h2>
+      <p>這是我的作品集。我自己寫 Android 程式，給自己的手機用。</p>
+      <p><strong>雲夾</strong>把選定的手機資料夾上傳到我自己的 Google 雲端硬碟。程式是 Kotlin 與 Jetpack Compose，定時上傳用 WorkManager，權限只有 <code>drive.file</code>。沒改過的檔會跳過。上傳後會核對大小與 MD5。雲端檔不會被刪。說明在 <a href="privacy.html">隱私權頁</a>。</p>
+      <p><strong>同影</strong>在我自己的雲端硬碟裡找出 MD5 與大小都相同的檔。多出來的副本可以移到垃圾桶。它不會永久刪除，也不會丟掉最後一份。</p>
     </section>
 
     <footer>
-      <p>Personal software project. This site has no analytics and no ads.</p>
-      <p>Contact: <a href="mailto:Byteforge87@proton.me">Byteforge87@proton.me</a></p>
+      <p>Personal developer portfolio. This site has no analytics and no ads.</p>
     </footer>
   </main>
 </body>
