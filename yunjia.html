@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YunJia — a project by satank6-byte</title>
+  <meta name="description" content="YunJia is a personal Android app that uploads selected phone folders to the user's own Google Drive.">
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      background: #f4f1ea;
+      color: #1c1915;
+      font-family: "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    header { border-bottom: 3px solid #8a6a2f; padding-bottom: 1.25rem; margin-bottom: 1.75rem; }
+    h1 { font-size: 2rem; font-weight: 650; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.6rem; }
+    p, li { font-size: 1.02rem; }
+    .lead { margin: 0; font-size: 1.08rem; }
+    .meta { color: #5c564c; font-size: 0.92rem; }
+    a { color: #6d4e16; }
+    ul { padding-left: 1.2rem; }
+    code { font-family: Consolas, "Courier New", monospace; font-size: 0.92em; }
+    .zh { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid #d9d0c3; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>YunJia</h1>
+      <p class="lead">One project from my <a href="index.html">portfolio</a>. It uploads folders I choose on the phone into folders I choose in my own Google Drive.</p>
+      <p class="meta">Android · Kotlin · package <code>com.sloane.jiansync</code></p>
+    </header>
+
+    <h2>How it is built</h2>
+    <ul>
+      <li>Jetpack Compose for the screens. WorkManager for the schedule. The shortest interval is one hour, and a scheduled run waits for an unmetered network.</li>
+      <li>The local folder comes from the system folder picker.</li>
+      <li>Drive is the REST API v3, scope <code>https://www.googleapis.com/auth/drive.file</code> only. The destination folder is chosen with the Google folder picker.</li>
+      <li>The app sees files it created. Files already in that folder from another app stay invisible.</li>
+    </ul>
+
+    <h2>What one upload does</h2>
+    <p>An unchanged file is skipped. A file over that pair's size cap is skipped. After an upload, the app reads the Drive file back and accepts it only when the size and MD5 match. The day's actions go to <code>雲夾/上傳紀錄/yyyy-mm-dd.csv</code> in my Drive. Cloud files are never deleted. A phone file is removed only when that pair has a retention number and the upload was confirmed.</p>
+    <p><a href="privacy.html">Privacy note</a></p>
+
+    <section class="zh" lang="zh-Hant">
+      <h2>中文</h2>
+      <p>雲夾是作品集裡的一個 Android 程式。它把選定的手機資料夾上傳到我自己的 Google 雲端硬碟。權限只有 <code>drive.file</code>。沒改過的檔會跳過。上傳後會核對大小與 MD5。雲端檔不會被刪。</p>
+      <p><a href="index.html">回到作品集</a> · <a href="privacy.html">隱私權說明</a></p>
+    </section>
+  </main>
+</body>
+</html>

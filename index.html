@@ -49,7 +49,7 @@
       <p>YunJia uploads folders I choose on the phone into folders I choose in my own Google Drive. WorkManager runs the sync. The shortest interval is one hour, and a scheduled run waits for an unmetered network. The local folder comes from the system folder picker.</p>
       <p>Drive access uses the REST API v3 and only the scope <code>https://www.googleapis.com/auth/drive.file</code>. The destination folder is handed over with the Google folder picker. The app can see files it created. Files already in that folder from another app stay invisible, so they are not used when deciding to skip or update.</p>
       <p>An unchanged file is skipped. A file over that pair's size cap is skipped. After an upload, the app reads the Drive file back and treats it as done only when the size and MD5 match. The day's actions are appended to <code>雲夾/上傳紀錄/yyyy-mm-dd.csv</code> in my Drive. Cloud files are never deleted. A phone file is removed only when that pair has a retention number and the upload was confirmed.</p>
-      <p><a href="privacy.html">Privacy note for YunJia</a></p>
+      <p><a href="yunjia.html">YunJia project page</a> · <a href="privacy.html">Privacy note</a></p>
     </article>
 
     <article>
@@ -71,7 +71,7 @@
     <section class="zh" lang="zh-Hant">
       <h2>中文</h2>
       <p>這是我的作品集。我自己寫 Android 程式，給自己的手機用。</p>
-      <p><strong>雲夾</strong>把選定的手機資料夾上傳到我自己的 Google 雲端硬碟。程式是 Kotlin 與 Jetpack Compose，定時上傳用 WorkManager，權限只有 <code>drive.file</code>。沒改過的檔會跳過。上傳後會核對大小與 MD5。雲端檔不會被刪。說明在 <a href="privacy.html">隱私權頁</a>。</p>
+      <p><strong>雲夾</strong>把選定的手機資料夾上傳到我自己的 Google 雲端硬碟。程式是 Kotlin 與 Jetpack Compose，定時上傳用 WorkManager，權限只有 <code>drive.file</code>。沒改過的檔會跳過。上傳後會核對大小與 MD5。雲端檔不會被刪。個別說明在 <a href="yunjia.html">雲夾專案頁</a>，隱私權在 <a href="privacy.html">這一頁</a>。</p>
       <p><strong>同影</strong>在我自己的雲端硬碟裡找出 MD5 與大小都相同的檔。多出來的副本可以移到垃圾桶。它不會永久刪除，也不會丟掉最後一份。</p>
       <p><strong>AppSentry哨兵</strong>是離線的應用程式鎖，沒有網路權限。它鎖定有啟動圖示的 App，以及設定、Play 商店和套件安裝器。解鎖用 4、6 或 8 碼 PIN，也可以用匯出的 USB 金鑰檔。連續輸錯會暫停。開啟無障礙服務之前，程式會先顯示同意說明。</p>
     </section>
